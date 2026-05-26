@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Vishva</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="terminal">
+      <p>> Accessing Vishva.exe...</p>
+      <p>> Loading Memories...</p>
+      <p>> Connecting Friendship Database...</p>
+      <p class="green">> ACCESS GRANTED ❤️</p>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <iframe id="music" src="https://www.youtube.com/embed/ODJUiHraIlQ?autoplay=1&loop=1&playlist=ODJUiHraIlQ" style="display:none;" allow="autoplay"></iframe>
+
+  <!-- PAGE 1: LANDING -->
+  <div id="page-landing" class="page active">
+    <section class="hero">
+      <div class="overlay"></div>
+      <div class="hero-content">
+        <h1>HAPPY BIRTHDAY</h1>
+        <h2>UYRIEEE VISHVA 💙</h2>
+        <p class="subtitle">Main Character. Gym Freak. Cinema Addict.</p>
+
+        <!-- COUNTDOWN -->
+        <div id="countdown-container" style="margin-top: 40px;">
+          <h3 style="margin-bottom: 20px; color: #a0aec0; font-weight: 300; letter-spacing: 2px;">Countdown To 27 May</h3>
+          <div class="timer">
+            <div><span id="days">00</span><p>Days</p></div>
+            <div><span id="hours">00</span><p>Hours</p></div>
+            <div><span id="minutes">00</span><p>Minutes</p></div>
+            <div><span id="seconds">00</span><p>Seconds</p></div>
+          </div>
+        </div>
+
+        <div id="password-section" style="display: none; margin-top: 20px;">
+          <input type="password" id="journey-password" placeholder="Enter Password..." class="password-input">
+          <br>
+          <button class="nav-btn" onclick="checkPassword()">Start Journey 🎬</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 2: MEMORIES -->
+  <div id="page-memories" class="page"> 
+    <section class="section">
+      <h2>Memory Tunnel 📸</h2>
+      <div class="slideshow-container">
+        <img class="slide active" src="images/image1.png" alt="Memory 1">
+        <img class="slide" src="images/image2.png" alt="Memory 2">
+        <img class="slide" src="images/image3.png" alt="Memory 3">
+        <img class="slide" src="images/image4.png" alt="Memory 4">
+        <img class="slide" src="images/image5.png" alt="Memory 5">
+        <img class="slide" src="images/image6.png" alt="Memory 6">
+        <img class="slide" src="images/image7.png" alt="Memory 7">
+        <img class="slide" src="images/image8.png" alt="Memory 8">
+        <img class="slide" src="images/image9.png" alt="Memory 9">
+        <img class="slide" src="images/image10.png" alt="Memory 10">
+        <img class="slide" src="images/image 11.jpeg" alt="Memory 11">  
+        <img class="slide" src="images/image 12.jpeg" alt="Memory 12">  
+        <img class="slide" src="images/image 13.jpeg" alt="Memory 13">  
+        <img class="slide" src="images/image 14.jpeg" alt="Memory 14">  
+        <img class="slide" src="images/image 15.jpeg" alt="Memory 15">  
+        <img class="slide" src="images/image 16.jpeg" alt="Memory 16">  
+        <img class="slide" src="images/image 17'.jpeg" alt="Memory 17">  
+        <img class="slide" src="images/image 18.jpeg" alt="Memory 18">  
+        <img class="slide" src="images/image 19.jpeg" alt="Memory 19">  
+        <img class="slide" src="images/image 20.jpeg" alt="Memory 20">  
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn secondary" onclick="goToPage('page-landing')">⬅️ Back</button>
+        <button class="nav-btn" onclick="goToPage('page-roast')">Next</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 3: ROAST ZONE -->
+  <div id="page-roast" class="page">
+    <section class="section roast">
+      <h2>Friendly Roast 😂</h2>
+      <div class="roast-cards">
+        <div class="card" onclick="this.classList.toggle('flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Tap to Reveal 👀</h3>
+            </div>
+            <div class="card-back">
+              <p>Bro lifts dumbbells but can't lift attendance 😭</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="this.classList.toggle('flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Tap to Reveal 👀</h3>
+            </div>
+            <div class="card-back">
+              <p>Watching movies = full time job 🎬</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="this.classList.toggle('flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Tap to Reveal 👀</h3>
+            </div>
+            <div class="card-back">
+              <p>Coolers iruku... but assignment enga? 😂</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="this.classList.toggle('flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Tap to Reveal 👀</h3>
+            </div>
+            <div class="card-back">
+              <p>Gym selfies > College notes 💀</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="this.classList.toggle('flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Tap to Reveal 👀</h3>
+            </div>
+            <div class="card-back">
+              <p>Says "5 mins la varen" but arrives after 2 hours ⏳</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="this.classList.toggle('flipped')">
+          <div class="card-inner">
+            <div class="card-front">
+              <h3>Tap to Reveal 👀</h3>
+            </div>
+            <div class="card-back">
+              <p>Treat kekumpothu mattum "I am poor" act 🎭</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn secondary" onclick="goToPage('page-memories')">⬅️ Back</button>
+        <button class="nav-btn" onclick="goToPage('page-cinema')">Next</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 4: CINEMA -->
+  <div id="page-cinema" class="page">
+    <section class="section movie">
+      <h2>THE VISHVA CINEMATIC UNIVERSE 🎬</h2>
+      <div class="movie-card ticket">
+        <div class="ticket-stub">
+          <span class="serial red-stamp">Nº 270506</span>
+          <p class="admit-one">ADMIT ONE</p>
+        </div>
+        <div class="ticket-content">
+          <div class="ticket-header">
+            <span class="cinema-name">VISHVA GRAND THEATRE</span>
+            <span class="ticket-seat">Row V | Seat 27</span>
+          </div>
+          <h3>The Vishva Story</h3>
+          <p>
+            Action at the Gym 🔥<br>
+            Emotion in the Cinema 🎭<br>
+            A Priceless Friendship 💙
+          </p>
+          <div class="ticket-bottom">
+            <span class="rating">"Blockbuster hit of the year! ⭐⭐⭐⭐⭐"</span>
+            <div class="barcode">|| | ||| | || | | || | | |</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn secondary" onclick="goToPage('page-roast')">⬅️ Back</button>
+        <button class="nav-btn" onclick="goToPage('page-quiz')">Next</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 5: QUIZ -->
+  <div id="page-quiz" class="page">
+    <section class="section quiz">
+      <h2>How Well Do You Know Vishva? 🎮</h2>
+
+      <div class="quiz-box">
+        <p>What does Vishva love the most?</p>
+        <button onclick="correct()">Gym 💪</button>
+        <button onclick="wrong()">Studying 📚</button>
+      </div>
+
+      <div class="quiz-box">
+        <p>What's Vishva's superpower?</p>
+        <button onclick="wrong()">Sleeping 😴</button>
+        <button onclick="correct()">Being awesome 😎</button>
+      </div>
+
+      <div class="quiz-box">
+        <p>What's Vishva's favorite dialogue?</p>
+        <button onclick="correct()">"Machi treat da" 🤑</button>
+        <button onclick="wrong()">"I am studying" 📖</button>
+      </div>
+
+      <div class="quiz-box">
+        <p>What happens when Vishva goes to the gym?</p>
+        <button onclick="wrong()">He actually works out 🏋️</button>
+        <button onclick="correct()">Mirrors get full attention 🪞</button>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn secondary" onclick="goToPage('page-cinema')">⬅️ Back</button>
+        <button class="nav-btn" onclick="goToPage('page-secret')">Next</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 6: SECRET VAULT -->
+  <div id="page-secret" class="page">
+    <section class="section secret">
+      <h2>Secret Vault 🔐</h2>
+      <button onclick="showSecret()">Do NOT Click 👀</button>
+
+      <div id="secret-message">
+        <p>
+          Vishva...<br><br>
+
+          No matter how many people come and go,
+          you'll always stay special da 💙<br><br>
+
+          From random laughs to serious talks,
+          from memes to memories,
+          every moment became unforgettable because of you.<br><br>
+
+          Stay happy.<br>
+          Stay strong.<br>
+          Stay the same crazy uyriee 😭❤️<br><br>
+
+          Happy Birthday Machi 🎂
+        </p>
+      </div>
+      <div class="nav-controls">
+        <button class="nav-btn secondary" onclick="goToPage('page-quiz')">⬅️ Back</button>
+        <button class="nav-btn" onclick="window.open('D:\birthday suprise\videos\suprise.mp4', '_blank')">Final Surprise 🎬</button>
+        <button class="nav-btn" onclick="goToPage('page-final')">Next ➡️</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- PAGE 7: FINAL -->
+  <div id="page-final" class="page">
+    <section class="section final">
+      <h1>HAPPY BIRTHDAY 
+        <span class="motion-word">
+          <span class="l1">V</span><span class="l2">i</span><span class="l3">s</span><span class="l4">h</span><span class="l5">v</span><span class="l6">a</span>
+        </span> 
+      ❤️</h1>
+      <p class="final-text">
+        You are not just a friend.<br>
+        You are family da 💙
+      </p>
+      <div class="fireworks-container" id="fireworks-container"></div>
+      <div class="nav-controls">
+        <button class="nav-btn secondary" onclick="goToPage('page-secret')">⬅️ Back</button>
+        <button class="nav-btn" onclick="goToPage('page-landing')">🔄 Restart Journey</button>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

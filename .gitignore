@@ -1,0 +1,11 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+# Node / npm (if you ever use it)
+node_modules/
+dist/
+*.tgz
+# Build artifacts (ignore if you never need them)
+*.zip
+*.tar.gz
