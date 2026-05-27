@@ -111,65 +111,180 @@ function showSecret(){
   }
 }
 
+// === BLAST FIREWORKS (Canvas-based) ===
+let fireworksCanvas = null;
+let fireworksCtx = null;
+let fireworksAnimId = null;
+let rockets = [];
+let particles = [];
+
 function createConfetti() {
   const container = document.getElementById('fireworks-container');
   container.innerHTML = '';
-  const colors = ['#ff5252', '#ffb74d', '#fff176', '#81c784', '#64b5f6', '#ba68c8'];
-  const total = 200; // richer fireworks
-  for (let i = 0; i < total; i++) {
-    const confetti = document.createElement('div');
-    confetti.classList.add('confetti');
-    // start near bottom centre for fireworks style
-    const startX = 50 + (Math.random() - 0.5) * 20; // 40-60vw
-    const startY = 80 + Math.random() * 10; // 80-90vh
-    confetti.style.left = `${startX}vw`;
-    confetti.style.top = `${startY}vh`;
-    // random direction and distance
-    const angle = Math.random() * 360;
-    const distance = Math.random() * 30 + 20; // 20-50vw
-    const dx = Math.cos(angle * Math.PI / 180) * distance;
-    const dy = Math.sin(angle * Math.PI / 180) * distance;
-    confetti.style.setProperty('--dx', `${dx}vw`);
-    confetti.style.setProperty('--dy', `${dy}vh`);
-    // random size
-    const size = Math.random() * 6 + 4; // 4-10px
-    confetti.style.width = `${size}px`;
-    confetti.style.height = `${size}px`;
-    // color
-    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    // animation timing
-    const duration = Math.random() * 1.5 + 1.5; // 1.5-3s
-    confetti.style.animationDuration = `${duration}s`;
-    confetti.style.animationDelay = `${Math.random() * 0.5}s`;
-    container.appendChild(confetti);
+
+  // Create canvas
+  fireworksCanvas = document.createElement('canvas');
+  fireworksCanvas.style.width = '100%';
+  fireworksCanvas.style.height = '100%';
+  fireworksCanvas.style.position = 'absolute';
+  fireworksCanvas.style.top = '0';
+  fireworksCanvas.style.left = '0';
+  container.appendChild(fireworksCanvas);
+
+  fireworksCtx = fireworksCanvas.getContext('2d');
+  resizeFireworksCanvas();
+  window.addEventListener('resize', resizeFireworksCanvas);
+
+  rockets = [];
+  particles = [];
+
+  // Launch multiple rounds of rockets
+  launchRockets();
+  setInterval(launchRockets, 2000);
+
+  // Start animation loop
+  if (fireworksAnimId) cancelAnimationFrame(fireworksAnimId);
+  animateFireworks();
+}
+
+function resizeFireworksCanvas() {
+  if (!fireworksCanvas) return;
+  const container = fireworksCanvas.parentElement;
+  fireworksCanvas.width = container.offsetWidth;
+  fireworksCanvas.height = container.offsetHeight;
+}
+
+function launchRockets() {
+  const count = Math.floor(Math.random() * 4) + 3; // 3-6 rockets per burst
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      rockets.push({
+        x: Math.random() * fireworksCanvas.width,
+        y: fireworksCanvas.height,
+        targetY: Math.random() * (fireworksCanvas.height * 0.4) + fireworksCanvas.height * 0.1,
+        speed: Math.random() * 4 + 6,
+        color: `hsl(${Math.random() * 360}, 100%, 70%)`,
+        trail: []
+      });
+    }, i * 200);
   }
 }
-  const container = document.getElementById('fireworks-container');
-  container.innerHTML = '';
-  const colors = ['#ff5252', '#ffb74d', '#fff176', '#81c784', '#64b5f6', '#ba68c8'];
-  const total = 200; // more particles for richness
-  for (let i = 0; i < total; i++) {
-    const confetti = document.createElement('div');
-    confetti.classList.add('confetti');
-    // random position within container
-    const startX = Math.random() * 100;
-    const startY = Math.random() * 30; // start near top
-    confetti.style.left = `${startX}vw`;
-    // random explosion direction
-    const angle = Math.random() * 360;
-    const distance = Math.random() * 40 + 20; // 20-60vw
-    const dx = Math.cos(angle * Math.PI / 180) * distance;
-    const dy = Math.sin(angle * Math.PI / 180) * distance;
-    confetti.style.setProperty('--dx', `${dx}vw`);
-    confetti.style.setProperty('--dy', `${dy}vh`);
-    // random size
-    const size = Math.random() * 8 + 4; // 4-12px
-    confetti.style.width = `${size}px`;
-    confetti.style.height = `${size}px`;
-    // random color
-    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    // random animation delay and duration for natural feel
-    confetti.style.animationDelay = `${Math.random() * 2}s`;
-    confetti.style.animationDuration = `${Math.random() * 1.5 + 1.5}s`;
-    container.appendChild(confetti);
+
+function explode(x, y, color) {
+  const particleCount = Math.floor(Math.random() * 60) + 60; // 60-120 particles
+  const hue = parseInt(color.match(/\d+/)[0]);
+
+  for (let i = 0; i < particleCount; i++) {
+    const angle = (Math.PI * 2 / particleCount) * i + (Math.random() - 0.5) * 0.5;
+    const speed = Math.random() * 6 + 2;
+    const sparkle = Math.random() > 0.7; // some particles sparkle
+
+    particles.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      decay: Math.random() * 0.015 + 0.008,
+      color: `hsl(${hue + Math.random() * 40 - 20}, 100%, ${Math.random() * 30 + 55}%)`,
+      size: Math.random() * 3 + 1.5,
+      gravity: 0.04,
+      sparkle: sparkle,
+      life: 0
+    });
   }
+
+  // Add a secondary ring burst for extra blast effect
+  const ringCount = 20;
+  for (let i = 0; i < ringCount; i++) {
+    const angle = (Math.PI * 2 / ringCount) * i;
+    const speed = Math.random() * 2 + 8;
+    particles.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      decay: 0.025,
+      color: `hsl(${hue + 180}, 100%, 75%)`,
+      size: 2,
+      gravity: 0.03,
+      sparkle: false,
+      life: 0
+    });
+  }
+}
+
+function animateFireworks() {
+  const ctx = fireworksCtx;
+  const W = fireworksCanvas.width;
+  const H = fireworksCanvas.height;
+
+  // Semi-transparent clear for trail effect
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
+  ctx.fillRect(0, 0, W, H);
+
+  // Update and draw rockets
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.trail.push({ x: r.x, y: r.y });
+    if (r.trail.length > 8) r.trail.shift();
+
+    // Draw rocket trail
+    for (let t = 0; t < r.trail.length; t++) {
+      const alpha = t / r.trail.length * 0.6;
+      ctx.beginPath();
+      ctx.arc(r.trail[t].x, r.trail[t].y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 200, 100, ${alpha})`;
+      ctx.fill();
+    }
+
+    // Draw rocket head
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+
+    // Move rocket upward
+    r.y -= r.speed;
+    r.x += (Math.random() - 0.5) * 1.5; // slight wobble
+
+    // Explode when reaching target
+    if (r.y <= r.targetY) {
+      explode(r.x, r.y, r.color);
+      rockets.splice(i, 1);
+    }
+  }
+
+  // Update and draw particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += p.gravity; // gravity pulls down
+    p.vx *= 0.99; // friction
+    p.alpha -= p.decay;
+    p.life++;
+
+    if (p.alpha <= 0) {
+      particles.splice(i, 1);
+      continue;
+    }
+
+    // Sparkle effect
+    const displayAlpha = p.sparkle && Math.random() > 0.5 ? p.alpha * 0.3 : p.alpha;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = p.color.replace(')', `, ${displayAlpha})`).replace('hsl', 'hsla');
+    ctx.fill();
+
+    // Glow effect
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * 2, 0, Math.PI * 2);
+    ctx.fillStyle = p.color.replace(')', `, ${displayAlpha * 0.2})`).replace('hsl', 'hsla');
+    ctx.fill();
+  }
+
+  fireworksAnimId = requestAnimationFrame(animateFireworks);
+}
